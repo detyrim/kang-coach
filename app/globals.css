@@ -1,0 +1,96 @@
+/* KANG design — "Camo Light": deep olive ink on cream paper.
+   Raw values as they are — no gauges, no composite scores.
+   Visual grammar:
+   - human-confirmed record = olive left bar
+   - AI-generated text      = sage left bar
+   - dashed border          = missing data only */
+:root {
+  --kang-deep: #2e3320;
+  --kang-olive: #63702f;
+  --kang-sage: #8e9560;
+  --kang-khaki: #c7b98a;
+  --kang-field: #e5dfc9;
+  --kang-cream: #faf6ec;
+  --kang-card: #fbf8f0;
+  --kang-line: #ede7d6;
+  --ink-2: #7a7462;
+  --ink-3: #a29b87;
+  --ai-bd: #d9e0c6;
+  --human-bd: #c3cfa0;
+  --miss-bd: #cfc8b4;
+  --r-card: 14px;
+  --r-ctl: 12px;
+  --font-body: var(--font-space-grotesk), -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-num: var(--font-space-mono), ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--kang-cream);
+  color: var(--kang-deep);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
+.wordmark { font-family: var(--font-num); font-weight: 700; letter-spacing: 0.12em; font-size: 18px; }
+.wordmark i { display: inline-block; width: 7px; height: 7px; margin-left: 3px; background: var(--kang-olive); }
+.sample-pill { background: var(--kang-deep); color: var(--kang-cream); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.scroll { flex: 1; overflow-y: auto; }
+main { max-width: 560px; margin: 0 auto; padding: 8px 16px 32px; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-size: 26px; margin: 8px 0 0; }
+.sub { color: var(--ink-2); font-family: var(--font-num); font-size: 14px; }
+
+.card { background: var(--kang-card); border: 1px solid var(--kang-line); border-radius: var(--r-card); padding: 16px; box-shadow: 0 1px 2px rgba(46, 51, 32, 0.05); }
+.card-human { border: 1px solid var(--human-bd); border-left: 3px solid var(--kang-olive); }
+.card-missing { border: 1.5px dashed var(--miss-bd); background: transparent; box-shadow: none; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.card-head b { font-size: 15px; }
+.card-head .date { margin-left: auto; color: var(--ink-3); font-family: var(--font-num); font-size: 13px; }
+.chip { border: 1px solid var(--kang-khaki); border-radius: 999px; padding: 2px 9px; font-family: var(--font-num); font-size: 11px; }
+.tier { background: var(--kang-field); color: var(--ink-3); border-radius: 999px; padding: 2px 9px; font-family: var(--font-num); font-size: 11px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { background: var(--kang-field); border-radius: 12px; padding: 12px; min-width: 0; }
+.tile .label { font-family: var(--font-num); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.tile .value { font-family: var(--font-num); font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tile .note { color: var(--ink-2); font-size: 12px; margin-top: 4px; font-family: var(--font-num); }
+.section-title { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 4px 0 10px; }
+.section-title b { font-size: 15px; }
+.section-title span { color: var(--ink-3); font-size: 12px; font-family: var(--font-num); }
+.section-title .right { margin-left: auto; font-weight: 700; color: var(--kang-deep); font-size: 14px; }
+hr { border: 0; border-top: 1px solid var(--kang-line); margin: 16px 0; }
+
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 96px; }
+.bars div { flex: 1; border-radius: 4px 4px 0 0; background: var(--kang-olive); min-height: 3px; }
+.bars div.zero { background: var(--kang-field); }
+.bars div.missing { background: transparent; border: 1px dashed var(--miss-bd); height: 3px; }
+.axis { display: flex; justify-content: space-between; color: var(--ink-3); font-family: var(--font-num); font-size: 11px; margin-top: 6px; }
+.tsb-row { display: flex; gap: 4px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.tsb-row span { background: var(--kang-field); border-radius: 6px; padding: 3px 6px; font-family: var(--font-num); font-size: 11px; }
+.activity { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.activity small { color: var(--ink-2); font-family: var(--font-num); }
+
+.journal-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--kang-line); font-size: 14px; }
+.journal-row:last-child { border-bottom: 0; }
+.muted { color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 85%; padding: 12px 14px; border-radius: 18px; white-space: pre-wrap; line-height: 1.55; font-size: 15px; }
+.bubble.user { align-self: flex-end; background: var(--kang-deep); color: var(--kang-cream); border-bottom-right-radius: 5px; }
+.bubble.ai { align-self: flex-start; background: var(--kang-card); border: 1px solid var(--ai-bd); border-left: 3px solid var(--kang-sage); border-bottom-left-radius: 5px; }
+.evidence { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--kang-line); font-size: 12px; color: var(--ink-2); }
+.evidence li { list-style: none; margin: 2px 0; }
+.composer { display: flex; gap: 8px; position: sticky; bottom: 0; padding: 10px 0; background: var(--kang-cream); }
+.composer input { flex: 1; min-width: 0; background: var(--kang-field); border: 1px solid var(--kang-line); border-radius: var(--r-ctl); padding: 12px; font: inherit; color: inherit; }
+.composer button { background: var(--kang-deep); color: var(--kang-cream); border: 0; border-radius: var(--r-ctl); padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.composer button:disabled { opacity: 0.5; cursor: default; }
+
+nav.tabs { display: flex; border-top: 1px solid var(--kang-line); background: rgba(250, 246, 236, 0.95); padding-bottom: env(safe-area-inset-bottom); }
+nav.tabs a { flex: 1; text-align: center; padding: 14px 0; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+nav.tabs a.active { color: var(--kang-olive); }

@@ -1,0 +1,26 @@
+# dependencies / build
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets — never commit
+.env
+.env*
+!.env.example
+
+# real data — never commit (only data/sample/ is public)
+data/real*
+data/private*
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.log
