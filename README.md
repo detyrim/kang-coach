@@ -25,7 +25,7 @@ Garmin 측정값과 손글씨 일기를 근거로 답하는 개인 AI 코치 앱
    센서 부하와 주관 부하(RPE)는 한 숫자로 합치지 않습니다. 코드가 합치려 하면 오류를 냅니다(`assertSameSource`).
 3. **코치 답변은 근거를 밝힙니다.**
    답 끝에 어떤 측정값·어떤 일기를 썼는지 적습니다. 측정 사실과 "코치 의견"을 나눠 말합니다.
-   실제 앱에서는 LLM이 [오늘 상태] 블록(`buildCoachContext`)과 규칙(`COACH_RULES`)을 받아 답합니다. 공개 데모의 `demoReply`는 같은 예시 데이터와 그 계산값(예: 지난 6일 HRV 평균)으로 정해진 규칙에 따라 답합니다.
+   실제 앱에서는 LLM이 [오늘 상태] 블록(`buildCoachContext`)과 규칙(`COACH_RULES`)을 받아 답합니다. 공개 데모의 `demoReply`는 같은 예시 데이터와 그 계산값(예: 지난 6일 HRV 평균)으로 정해진 규칙에 따라 답합니다. 자기 xAI 키를 넣으면 공개 데모도 Grok이 같은 블록과 규칙으로 답합니다(아래 「Grok으로 돌리기」).
 
 ## 화면
 
@@ -51,7 +51,7 @@ flowchart LR
 ```
 
 - 실제 앱: 수집 스크립트가 Garmin 값을 Supabase에 저장합니다. 일기 사진은 AI가 읽고, 본인이 확인·잠근 값만 기록이 됩니다. 코치는 Claude API로 답합니다.
-- 이 공개 데모: Supabase 대신 `data/sample/days.json`(지어낸 값)을 읽습니다. 코치는 API 키 없이 도는 규칙 기반 데모(`demoReply`)입니다. 일기 사진 판독과 RPE 입력(주관 부하 계산)은 넣지 않았습니다(데모 미지원).
+- 이 공개 데모: Supabase 대신 `data/sample/days.json`(지어낸 값)을 읽습니다. 코치는 기본으로 API 키 없이 도는 규칙 기반 데모(`demoReply`)이고, xAI 키를 넣으면 Grok이 답합니다. 일기 사진 판독과 RPE 입력(주관 부하 계산)은 넣지 않았습니다(데모 미지원).
 
 ## 코드 안내
 
@@ -61,6 +61,7 @@ flowchart LR
 | `lib/domain/tier.ts` | 출처 등급, 센서·주관 값 섞기 방지 |
 | `lib/domain/metrics.ts` | 기간 요약(결측일은 평균에서 빼고 따로 셈), 최근 확정 밤 |
 | `lib/domain/coach.ts` | 코치 규칙, [오늘 상태] 블록 만들기, 데모 답변 |
+| `lib/server/grok.ts` | xAI Responses API 호출(키가 있을 때만), 실패하면 데모 답변으로 돌아가기 |
 | `app/` | 화면 3개(Coach·Dashboard·Record)와 `/api/coach` |
 | `scripts/make-sample.mjs` | 지어낸 예시 데이터 만들기(고정 시드) |
 
@@ -75,13 +76,28 @@ flowchart LR
 Node.js 20.19.0 이상의 20.x, 또는 22.12.0 이상이 필요합니다.
 
 ```bash
-cp .env.example .env.local   # 키가 필요 없습니다. 예시 데이터만 씁니다.
+cp .env.example .env.local   # 키가 없어도 됩니다. 예시 데이터만 씁니다.
 npm install
 npm run dev                  # http://localhost:3000
 npm test                     # 시험
 ```
 
 예시 데이터를 다시 만들려면 `npm run sample`을 실행합니다.
+
+## Grok으로 돌리기 (선택)
+
+키가 없으면 코치는 규칙 기반 데모로 답합니다. 자기 xAI 키가 있으면 같은 [오늘 상태] 블록과 규칙으로 Grok이 답합니다.
+
+1. https://console.x.ai 에서 API 키를 만듭니다(유료, 쓴 만큼 냅니다).
+2. `.env.example`을 `.env.local`로 복사하고, xAI 키 칸에 키를 넣습니다. 모델을 바꾸려면 모델 칸에 모델 이름(예: `grok-4.7`)을 넣습니다. 비우면 `grok-4.3`을 씁니다.
+3. `npm run dev`를 다시 시작하고 코치 화면에서 묻습니다. 답 위에 "Grok 답변" 표시가 뜹니다. 호출이 실패하면(오류·20초 시간 초과) "데모 답변" 표시와 함께 규칙 기반 답이 나옵니다.
+
+- 키는 서버에서만 읽습니다. 브라우저로 보내지 않습니다.
+- 주의: 키를 넣은 채로 공개 주소에 배포하면 누구나 내 키로 질문할 수 있습니다(요금은 내가 냅니다). 키는 내 컴퓨터에서만 쓰세요.
+- 요청에 `store: false`를 넣어 xAI 쪽 답 저장(기본 30일)을 끕니다.
+- 근거 줄은 모델에게 준 측정값·일기 목록입니다.
+
+> **English summary — Run with Grok (optional).** Without a key, the coach answers with fixed rules. (1) Create an API key at https://console.x.ai (paid, pay-as-you-go). (2) Copy `.env.example` to `.env.local` and fill in the xAI key field; optionally set the model field (default `grok-4.3`). (3) Restart `npm run dev` and ask the coach. Answers show a "Grok 답변" badge; if the call fails or takes over 20 s, you get the rule-based answer with a "데모 답변" (demo) badge. The key is read on the server only, and requests are sent with `store: false`. Do not deploy publicly with your key set: anyone could then spend it.
 
 ## 공개하지 않은 것
 

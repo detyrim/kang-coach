@@ -3,11 +3,12 @@ import { fmt, summarize } from "./metrics";
 
 // Coach logic.
 //
-// In the private app, `buildCoachContext()` output is sent to an LLM
-// (Claude) together with the rules below, and the model writes the answer.
-// This public demo has no API key, so `demoReply()` builds the answer with
-// fixed rules instead. Both follow the same contract: every number in the
-// answer comes from the context block, and the answer names its evidence.
+// `buildCoachContext()` output is sent to an LLM together with the rules
+// below, and the model writes the answer (private app: Claude; this demo:
+// Grok, only when an xAI key is set — see lib/server/grok.ts).
+// Without a key, `demoReply()` builds the answer with fixed rules instead.
+// Both follow the same contract: every number in the answer comes from the
+// context block, and the answer names its evidence.
 
 /** Rules the LLM coach follows (generic version — no personal facts). */
 export const COACH_RULES = `너는 사용자의 AI 코치다.
@@ -56,6 +57,15 @@ export interface Evidence {
 export interface CoachReply {
   text: string;
   evidence: Evidence[];
+  /** Who wrote the answer. "demo" = rule-based demoReply (no key, or the LLM call failed). */
+  source?: "grok" | "demo";
+  /** LLM model id, when source is "grok". */
+  model?: string;
+}
+
+/** Label shown above an answer, so a demo answer is never mistaken for an LLM answer. */
+export function replyBadge(r: CoachReply): string {
+  return r.source === "grok" ? `Grok 답변${r.model ? ` · ${r.model}` : ""}` : "데모 답변";
 }
 
 const HARD_WORDS = /인터벌|템포|고강도|대회|빡세|세게|레이스/;

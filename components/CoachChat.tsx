@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { CoachReply } from "@/lib/domain/coach";
+import { replyBadge, type CoachReply } from "@/lib/domain/coach";
 
 type Msg = { role: "user"; text: string } | ({ role: "ai" } & CoachReply);
 
@@ -24,6 +24,7 @@ export default function CoachChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text }),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const reply = (await res.json()) as CoachReply;
       setMsgs((m) => [...m, { role: "ai", ...reply }]);
     } catch {
@@ -41,6 +42,9 @@ export default function CoachChat() {
             <div key={i} className="bubble user">{m.text}</div>
           ) : (
             <div key={i} className="bubble ai">
+              {m.source && (
+                <div className={`badge ${m.source === "grok" ? "badge-llm" : "badge-demo"}`}>{replyBadge(m)}</div>
+              )}
               {m.text}
               {m.evidence.length > 0 && (
                 <ul className="evidence">
