@@ -1,0 +1,26 @@
+{
+ "_notice": "지어낸 하루 (FICTIONAL SAMPLE DAY). 실제 이동·메모·일기가 아닙니다. 장소는 일반 이름만 씁니다.",
+ "date": "2026-12-08",
+ "now": "21:30",
+ "segments": [
+  { "kind": "stay", "start": "00:00", "end": "08:10", "place": "집" },
+  { "kind": "move", "start": "08:10", "end": "08:45", "mode": "subway" },
+  { "kind": "stay", "start": "08:45", "end": "12:10", "place": "학교" },
+  { "kind": "move", "start": "12:10", "end": "12:20", "mode": "walking" },
+  { "kind": "stay", "start": "12:20", "end": "13:05", "place": "식당" },
+  { "kind": "move", "start": "13:05", "end": "13:15", "mode": "walking" },
+  { "kind": "stay", "start": "13:15", "end": "15:40", "place": "도서관" },
+  { "kind": "gap", "start": "15:40", "end": "16:05" },
+  { "kind": "stay", "start": "16:05", "end": "17:30", "place": "도서관" },
+  { "kind": "move", "start": "17:30", "end": "18:00", "mode": "subway" },
+  { "kind": "stay", "start": "18:00", "end": "19:00", "place": "공원" },
+  { "kind": "move", "start": "19:00", "end": "19:20", "mode": "walking" },
+  { "kind": "stay", "start": "19:20", "end": "21:30", "place": "집" }
+ ],
+ "workouts": [{ "start": "18:08", "minutes": 45, "name": "러닝" }],
+ "memos": [
+  { "time": "12:31", "text": "점심 먹는데 다리가 아직 무겁다" },
+  { "time": "17:20", "text": "오늘 러닝은 짧게 줄이기로" }
+ ],
+ "journalDraft": "어제 인터벌 때문에 다리가 무거워서 템포를 20분에서 12분으로 줄였다. 뛰고 나니 오히려 가벼워졌다."
+}

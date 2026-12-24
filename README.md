@@ -3,7 +3,7 @@
 Garmin 측정값과 손글씨 일기를 근거로 답하는 개인 AI 코치 앱입니다.
 이 저장소는 공개용 데모입니다. 실제 앱의 화면·코치 로직·데이터 규칙 가운데 공개해도 되는 부분만 옮겼고, **모든 데이터는 지어낸 값**입니다.
 
-> **English summary** — KANG is a personal AI coach that answers from Garmin measurements and a handwritten journal, and always names its evidence. I am not a developer by training: I planned and specified it, and built it with an AI coding agent (Claude Code). I have used the private version daily since June 2026. This public repo runs on fictional sample data only.
+> **English summary** — KANG is a personal AI coach that answers from Garmin measurements and a handwritten journal, and always names its evidence. I am not a developer by training: I planned and specified it, and built it with an AI coding agent (Claude Code). I have used the private version daily since June 2026. This public repo runs on fictional sample data only. The Record screen walks through one fictional day: moves, workouts and one-line memos on a single timeline, reasons the user picks, a journal lock, and the exact text the coach is allowed to read.
 
 ## 왜 만들었나
 
@@ -36,6 +36,31 @@ Garmin 측정값과 손글씨 일기를 근거로 답하는 개인 AI 코치 앱
 |---|---|---|
 | ![대시보드](docs/screens/1-dashboard.png) | ![측정값과 훈련](docs/screens/2-training.png) | ![코치](docs/screens/3-coach.png) |
 
+## 하루가 기록이 되는 순서 (Record 화면)
+
+2026년 12월에 하루를 시간 순서로 모아 보는 기능을 더했습니다. `npm run dev` 뒤 Record 화면에서 지어낸 하루로 직접 눌러 볼 수 있습니다.
+
+| 하루 시간표 | 한 줄 메모와 일기 | 코치가 읽는 것 |
+|---|---|---|
+| ![하루 시간표](docs/screens/4-timeline.png) | ![한 줄 메모와 일기](docs/screens/5-memo.png) | ![코치가 읽는 것](docs/screens/6-coach-reads.png) |
+
+```mermaid
+flowchart LR
+  A[이동·운동<br/>자동으로 모임] --> T[하루 시간표]
+  M[한 줄 메모] --> T
+  T --> Q[이동 이유 후보<br/>본인이 고름]
+  Q --> L[일기 잠금]
+  L --> K[코치가 읽음]
+```
+
+1. **자동으로 모임** — 머문 곳, 이동, 운동이 시간 순서로 놓입니다. 위치 기록이 없는 시간은 추측하지 않고 "위치 기록 없음"으로 둡니다.
+2. **한 줄 메모** — 그때 떠오른 한 줄을 남기면 시간표의 그 시각에 들어갑니다.
+3. **이유 고르기** — 왜 옮겼는지 규칙이 후보를 냅니다. 후보마다 근거(운동 기록·메모·장소 이름)를 붙이고, 본인이 골라야 기록이 됩니다.
+4. **일기 잠금** — 일기를 잠그기 전에는 코치가 그날을 읽지 않습니다. 잠근 뒤에 들어온 메모는 화면에만 보입니다.
+5. **코치가 읽음** — 코치에게 넘기는 글을 화면에 그대로 보여 줍니다. 이동은 수단·시간·고른 이유만 넘기고 장소 이름은 넘기지 않습니다. 메모와 일기는 쓴 그대로 넘깁니다.
+
+데모에서 입력한 글은 브라우저 안에만 있고, 저장하거나 보내지 않습니다. 새로 열면 처음으로 돌아갑니다. Coach 화면의 답변에는 이 하루가 연결되어 있지 않습니다. 실제 앱의 지도와 위치 수집은 넣지 않았습니다.
+
 ## 구조
 
 ```mermaid
@@ -61,6 +86,9 @@ flowchart LR
 | `lib/domain/tier.ts` | 출처 등급, 센서·주관 값 섞기 방지 |
 | `lib/domain/metrics.ts` | 기간 요약(결측일은 평균에서 빼고 따로 셈), 최근 확정 밤 |
 | `lib/domain/coach.ts` | 코치 규칙, [오늘 상태] 블록 만들기, 데모 답변 |
+| `lib/domain/daylog.ts` | 하루 시간표, 이동 이유 후보, 코치에게 넘기는 글 만들기 |
+| `components/DayDemo.tsx` | Record 화면(메모 남기기, 이유 고르기, 일기 잠금) |
+| `data/sample/day.json` | 지어낸 하루 |
 | `lib/server/grok.ts` | xAI Responses API 호출(키가 있을 때만), 실패하면 데모 답변으로 돌아가기 |
 | `app/` | 화면 3개(Coach·Dashboard·Record)와 `/api/coach` |
 | `scripts/make-sample.mjs` | 지어낸 예시 데이터 만들기(고정 시드) |
@@ -101,7 +129,7 @@ npm test                     # 시험
 
 ## 공개하지 않은 것
 
-실제 측정값·일기·사진, 데이터베이스 주소와 키, 개인용 코치 프롬프트, 수집 스크립트는 넣지 않았습니다.
+실제 측정값·일기·메모·사진, 이동 기록과 장소, 데이터베이스 주소와 키, 개인용 코치 프롬프트, 수집 스크립트는 넣지 않았습니다.
 
 ## 라이선스
 

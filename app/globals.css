@@ -1,8 +1,8 @@
 /* KANG design — "Camo Light": deep olive ink on cream paper.
    Raw values as they are — no gauges, no composite scores.
    Visual grammar:
-   - human-confirmed record = olive left bar
-   - AI-generated text      = sage left bar
+   - human-confirmed record = olive border
+   - AI-generated text      = sage border
    - dashed border          = missing data only */
 :root {
   --kang-deep: #2e3320;
@@ -46,7 +46,7 @@ h1 { font-size: 26px; margin: 8px 0 0; }
 .sub { color: var(--ink-2); font-family: var(--font-num); font-size: 14px; }
 
 .card { background: var(--kang-card); border: 1px solid var(--kang-line); border-radius: var(--r-card); padding: 16px; box-shadow: 0 1px 2px rgba(46, 51, 32, 0.05); }
-.card-human { border: 1px solid var(--human-bd); border-left: 3px solid var(--kang-olive); }
+.card-human { border: 1px solid var(--human-bd); }
 .card-missing { border: 1.5px dashed var(--miss-bd); background: transparent; box-shadow: none; }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 .card-head b { font-size: 15px; }
@@ -83,7 +83,7 @@ hr { border: 0; border-top: 1px solid var(--kang-line); margin: 16px 0; }
 .chat { display: flex; flex-direction: column; gap: 10px; }
 .bubble { max-width: 85%; padding: 12px 14px; border-radius: 18px; white-space: pre-wrap; line-height: 1.55; font-size: 15px; }
 .bubble.user { align-self: flex-end; background: var(--kang-deep); color: var(--kang-cream); border-bottom-right-radius: 5px; }
-.bubble.ai { align-self: flex-start; background: var(--kang-card); border: 1px solid var(--ai-bd); border-left: 3px solid var(--kang-sage); border-bottom-left-radius: 5px; }
+.bubble.ai { align-self: flex-start; background: var(--kang-card); border: 1px solid var(--ai-bd); border-bottom-left-radius: 5px; }
 .badge { display: table; margin-bottom: 6px; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .badge-demo { background: var(--kang-field); color: var(--ink-2); }
 .badge-llm { background: var(--kang-olive); color: var(--kang-cream); }
@@ -97,3 +97,38 @@ hr { border: 0; border-top: 1px solid var(--kang-line); margin: 16px 0; }
 nav.tabs { display: flex; border-top: 1px solid var(--kang-line); background: rgba(250, 246, 236, 0.95); padding-bottom: env(safe-area-inset-bottom); }
 nav.tabs a { flex: 1; text-align: center; padding: 14px 0; font-size: 13px; font-weight: 600; color: var(--ink-3); }
 nav.tabs a.active { color: var(--kang-olive); }
+
+/* Record: one day as a timeline */
+button { font: inherit; color: inherit; cursor: pointer; }
+.flow { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; }
+.flow li { text-align: center; font-size: 11px; color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
+.flow b { display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto 5px; border-radius: 50%; background: var(--kang-field); font-family: var(--font-num); font-size: 12px; }
+.flow .done { color: var(--kang-deep); font-weight: 600; }
+.flow .done b { background: var(--kang-olive); color: var(--kang-cream); }
+.num { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.num b { font-size: 17px; }
+.num small, .timeline small { color: var(--ink-2); font-size: 12px; }
+.timeline { list-style: none; margin: 0; padding: 4px 14px; }
+.timeline li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--kang-line); }
+.timeline li:first-child { border-top: 0; }
+.timeline .time { font-family: var(--font-num); font-size: 12px; color: var(--ink-2); padding-top: 3px; }
+.timeline .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 15px; }
+.timeline .line small { flex-shrink: 0; }
+.workout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: var(--kang-field); font-size: 14px; }
+.memo { display: flex; gap: 8px; margin: 8px 0 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.memo small { font-family: var(--font-num); padding-top: 2px; }
+.memo em { display: block; font-style: normal; font-size: 12px; color: var(--ink-2); }
+.picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.pick { background: var(--kang-card); border: 1px solid var(--kang-khaki); border-radius: 10px; padding: 7px 10px; font-size: 13px; text-align: left; }
+.more, .picked button { background: none; border: 0; padding: 7px 4px; font-size: 13px; color: var(--ink-2); text-decoration: underline; }
+.picked { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.row { display: flex; gap: 8px; }
+.row input, textarea { flex: 1; width: 100%; min-width: 0; background: var(--kang-field); border: 1px solid var(--kang-line); border-radius: var(--r-ctl); padding: 12px; font: inherit; font-size: 15px; line-height: 1.6; color: inherit; }
+textarea { display: block; resize: vertical; }
+.btn { background: var(--kang-deep); color: var(--kang-cream); border: 0; border-radius: var(--r-ctl); padding: 12px 16px; font-weight: 600; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.wide { width: 100%; margin-top: 8px; }
+.journal-text { margin: 0; font-size: 15px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.context { margin: 0; font-family: var(--font-body); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reset { align-self: center; }
+.section-title .right { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--ink-2); }
