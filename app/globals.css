@@ -132,3 +132,35 @@ textarea { display: block; resize: vertical; }
 .context { margin: 0; font-family: var(--font-body); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reset { align-self: center; }
 .section-title .right { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--ink-2); }
+
+/* Record: the day on a map. Dark, so the route is what you see first. */
+.daymap { position: relative; overflow: hidden; border-radius: var(--r-card); background: #23281a; color: var(--kang-cream); }
+.daymap .view { position: relative; }
+.daymap svg { display: block; width: 100%; height: auto; }
+.daymap .base path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.daymap .base .parks { fill: #34401f; }
+.daymap .base .campus { fill: #2d3421; }
+.daymap .base .water { fill: #2b4446; }
+.daymap .base .buildings { fill: #3b422c; }
+.daymap .base .minor { stroke: #414930; stroke-width: 2; }
+.daymap .base .streets { stroke: #4e573a; stroke-width: 5; }
+.daymap .base .major { stroke: #5e6846; stroke-width: 9; }
+.daymap .base .rail { stroke: #7d8468; stroke-width: 3; }
+.daymap .route, .daymap .trail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.daymap .route { stroke: #a9b26f; stroke-opacity: 0.35; stroke-width: 6; }
+.daymap .trail { stroke: #f0d98a; stroke-width: 9; }
+.daymap .place circle { fill: #23281a; stroke: var(--kang-cream); stroke-width: 5; }
+.daymap .place text { fill: var(--kang-cream); font-size: 32px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #23281a; stroke-width: 9px; stroke-linejoin: round; }
+.daymap .me .dot { fill: #f0d98a; stroke: #fff; stroke-width: 5; }
+.daymap .me .pulse { fill: #f0d98a; opacity: 0.4; animation: pulse 1.6s ease-out infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: 0.45; } to { transform: scale(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .daymap .me .pulse { animation: none; } }
+.daymap .now { position: absolute; bottom: 12px; left: 12px; display: flex; align-items: baseline; gap: 8px; padding: 7px 12px; border-radius: 10px; background: rgba(35, 40, 26, 0.88); font-size: 14px; }
+.daymap .now b { font-family: var(--font-num); font-size: 16px; }
+.daymap .now small { color: var(--kang-khaki); font-size: 12px; }
+.daymap .note { position: absolute; bottom: 56px; left: 12px; max-width: 56%; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--kang-cream); color: var(--kang-deep); font-size: 13px; }
+.daymap .controls { display: flex; align-items: center; gap: 12px; padding: 12px 14px 4px; }
+.daymap .controls button { flex-shrink: 0; border: 0; border-radius: 10px; padding: 9px 14px; background: #f0d98a; color: #23281a; font-size: 14px; font-weight: 600; }
+.daymap .controls input { flex: 1; min-width: 0; accent-color: #f0d98a; }
+.daymap .credit { margin: 0; padding: 4px 14px 12px; font-size: 11px; color: var(--kang-khaki); }
+.daymap .credit a { text-decoration: underline; }

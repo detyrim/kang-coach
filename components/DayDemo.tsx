@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DayMap from "@/components/DayMap";
 import { SAMPLE_DAY, SAMPLE_JOURNAL_DRAFT, SAMPLE_NOW } from "@/lib/data/sampleDay";
 import {
   coachDayBlock,
@@ -61,6 +62,8 @@ export default function DayDemo() {
         <li className={locked ? "done" : ""}><b>4</b>일기 잠금</li>
         <li className={locked ? "done" : ""}><b>5</b>코치가 읽음</li>
       </ol>
+
+      <DayMap day={day} />
 
       <section className="card grid3" aria-label="오늘 숫자">
         <Num label="이동" value={duration(t.moveMin)} note={`${t.moves}번`} />
