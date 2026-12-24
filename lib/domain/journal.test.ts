@@ -35,8 +35,30 @@ describe("checkReply", () => {
     expect(r.kept.map((q) => q.start)).toEqual([0, 4]);
     expect(r.dropped).toEqual(["쉬자"]);
   });
+  it("drops a quote joined across two sections or lines", () => {
+    const joined = `${journal.exercise}\n${journal.diet}`;
+    expect(checkReply({ training: [joined, "생각했다. - 결정"] }, journal)).toEqual({ kept: [], dropped: [joined, "생각했다. - 결정"] });
+  });
+  it("finds text that is also in gratitude only where the AI could read it", () => {
+    const both = { ...journal, gratitude: "비가 왔다", free: "아침에 비가 왔다" };
+    expect(checkReply({ mood: ["비가 왔다"] }, both).kept).toEqual([{ field: "mood", quote: "비가 왔다", section: "free", start: 4, end: 9 }]);
+  });
+  it("keeps nothing from an empty journal, and ignores empty quotes", () => {
+    const none = { exercise: "", diet: "", gratitude: "", free: "" };
+    expect(checkReply({ mood: ["", " ", "좋다"] }, none)).toEqual({ kept: [], dropped: ["좋다"] });
+  });
+  it("never changes the journal", () => {
+    const frozen = Object.freeze({ ...journal });
+    checkReply(sample.aiReply, frozen);
+    expect(frozen).toEqual(sample.sections);
+  });
+  it("checks letters, not meaning: a wrong field passes, so a person must confirm", () => {
+    const { kept } = checkReply({ mood: ["다리가 무거웠다"] }, journal);
+    expect(kept).toHaveLength(1);
+    expect(confirmedRecord(journal, kept, new Set()).mood).toEqual([]);
+  });
   it("refuses a reply of the wrong shape whole", () => {
-    for (const bad of [null, [], "글", { score: ["80"] }, { meals: "점심은 비빔밥" }, { meals: [1] }]) {
+    for (const bad of [null, [], "글", { score: ["80"] }, { meals: "점심은 비빔밥" }, { meals: [1] }, { training: ["다리가 무거웠다"], mood: null }]) {
       expect(() => checkReply(bad, journal)).toThrow();
     }
   });
@@ -56,7 +78,9 @@ describe("confirmedRecord", () => {
     });
   });
   it("holds only the confirmed quotes", () => {
-    expect(confirmedRecord(journal, result.kept, new Set([1])).meals).toEqual(["점심은 비빔밥"]);
+    expect(confirmedRecord(journal, result.kept, new Set([1]))).toEqual({
+      decisions: ["내일은 쉰다"], training: [], meals: ["점심은 비빔밥"], mood: [], changed_thoughts: [],
+    });
   });
 });
 

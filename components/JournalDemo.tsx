@@ -89,7 +89,7 @@ export default function JournalDemo() {
             </div>
           ))}
         </div>
-        <p className="muted">기분은 일기에 적었을 때만 남깁니다. 글의 분위기로 짐작하지 않습니다.</p>
+        <p className="muted">프로그램은 글자가 원문과 같은지만 봅니다. 칸이 맞는지, 뜻이 바뀌지 않았는지는 사람이 보고 확인합니다.</p>
       </section>
 
       {dropped.length > 0 && (

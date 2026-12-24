@@ -4,6 +4,8 @@
 // - The locked text never changes. Everything here only points into it.
 // - The AI may only quote. A quote that is not in the text, letter for letter,
 //   is dropped. It is never repaired into something close.
+// - This checks letters, not meaning. A quote filed under the wrong field, or cut
+//   so short that it means something else, passes. The person confirming catches it.
 // - Gratitude is private: it is never sent to the AI, so it can't be quoted.
 // - "결정:" lines are read by a plain rule, not by the AI.
 // - What the AI picked stays "auto, unreviewed" until a person confirms it.
@@ -61,7 +63,8 @@ export function checkReply(reply: unknown, journal: Journal): { kept: Quote[]; d
   const kept: Quote[] = [];
   const dropped: string[] = [];
   for (const field of FIELDS) {
-    const list = input[field] ?? [];
+    // A field left out means "nothing picked". null is a wrong shape.
+    const list = field in input ? input[field] : [];
     if (!Array.isArray(list) || list.some((x) => typeof x !== "string")) throw new Error(`${field} is not a list of text`);
     const taken = new Set<string>();
     for (const quote of list as string[]) {

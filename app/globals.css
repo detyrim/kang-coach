@@ -78,7 +78,7 @@ hr { border: 0; border-top: 1px solid var(--kang-line); margin: 16px 0; }
 
 .journal-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--kang-line); font-size: 14px; }
 .journal-row:last-child { border-bottom: 0; }
-.muted { color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.muted { color: var(--ink-2); font-size: 13px; line-height: 1.6; word-break: keep-all; }
 
 .chat { display: flex; flex-direction: column; gap: 10px; }
 .bubble { max-width: 85%; padding: 12px 14px; border-radius: 18px; white-space: pre-wrap; line-height: 1.55; font-size: 15px; }
