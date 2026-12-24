@@ -35,7 +35,11 @@ describe("checkReply", () => {
     expect(r.kept.map((q) => q.start)).toEqual([0, 4]);
     expect(r.dropped).toEqual(["쉬자"]);
   });
-  it("drops a quote joined across two sections or lines", () => {
+  it("keeps a quote that includes the original line break", () => {
+    const free = "첫 줄\n둘째 줄";
+    expect(checkReply({ mood: [free] }, { ...journal, free }).kept[0]).toMatchObject({ quote: free, section: "free", start: 0 });
+  });
+  it("drops a quote that joins two sections, or two lines without the line break", () => {
     const joined = `${journal.exercise}\n${journal.diet}`;
     expect(checkReply({ training: [joined, "생각했다. - 결정"] }, journal)).toEqual({ kept: [], dropped: [joined, "생각했다. - 결정"] });
   });

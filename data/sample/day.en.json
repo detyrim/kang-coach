@@ -1,0 +1,8 @@
+{
+ "_notice": "FICTIONAL SAMPLE DAY. The words of day.json in English. Times and moves come from day.json.",
+ "places": { "집": "Home", "학교": "School", "식당": "Restaurant", "도서관": "Library", "공원": "Park", "인하대역": "Inha Univ. Station" },
+ "workouts": { "러닝": "Run" },
+ "memos": ["Having lunch, legs still feel heavy", "Keeping today's run short"],
+ "journalDraft": "My legs were heavy from yesterday's intervals, so I cut the tempo part from 20 minutes to 12. I felt lighter after the run.",
+ "journalValues": { "어제 인터벌 뒤 다리가 무거움": "Legs heavy after yesterday's intervals" }
+}

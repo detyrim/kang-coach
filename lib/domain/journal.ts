@@ -7,12 +7,17 @@
 // - This checks letters, not meaning. A quote filed under the wrong field, or cut
 //   so short that it means something else, passes. The person confirming catches it.
 // - Gratitude is private: it is never sent to the AI, so it can't be quoted.
-// - "결정:" lines are read by a plain rule, not by the AI.
+// - "Decision:" (결정:) lines are read by a plain rule, not by the AI.
 // - What the AI picked stays "auto, unreviewed" until a person confirms it.
+
+import type { Lang } from "../lang";
 
 export const SECTIONS = ["exercise", "diet", "gratitude", "free"] as const;
 export type Section = (typeof SECTIONS)[number];
-export const SECTION_KO: Record<Section, string> = { exercise: "운동", diet: "식단", gratitude: "감사", free: "자유일기" };
+export const SECTION_NAME: Record<Lang, Record<Section, string>> = {
+  en: { exercise: "Exercise", diet: "Food", gratitude: "Gratitude", free: "Journal" },
+  ko: { exercise: "운동", diet: "식단", gratitude: "감사", free: "자유일기" },
+};
 export type Journal = Record<Section, string>;
 
 /** The only sections the AI reads, so also the only ones it can quote. */
@@ -20,7 +25,10 @@ export const AI_SECTIONS = ["exercise", "diet", "free"] as const satisfies reado
 
 export const FIELDS = ["training", "meals", "mood", "changed_thoughts"] as const;
 export type Field = (typeof FIELDS)[number];
-export const FIELD_KO: Record<Field, string> = { training: "운동", meals: "식사", mood: "기분", changed_thoughts: "바뀐 생각" };
+export const FIELD_NAME: Record<Lang, Record<Field, string>> = {
+  en: { training: "Training", meals: "Meals", mood: "Mood", changed_thoughts: "Changes of mind" },
+  ko: { training: "운동", meals: "식사", mood: "기분", changed_thoughts: "바뀐 생각" },
+};
 
 /** `journal[section].slice(start, end)` is exactly the quote. */
 export interface Quote {
@@ -32,9 +40,9 @@ export interface Quote {
 }
 
 /** Exactly what the AI gets. Empty sections are left out, not filled in. */
-export function aiInput(journal: Journal): string {
+export function aiInput(journal: Journal, lang: Lang = "ko"): string {
   return AI_SECTIONS.filter((s) => journal[s].trim())
-    .map((s) => `[${SECTION_KO[s]}]\n${journal[s]}`)
+    .map((s) => `[${SECTION_NAME[lang][s]}]\n${journal[s]}`)
     .join("\n\n");
 }
 
@@ -77,9 +85,9 @@ export function checkReply(reply: unknown, journal: Journal): { kept: Quote[]; d
   return { kept, dropped };
 }
 
-const DECISION = /^\s*(?:-\s+)?결정[:：]\s*(.*)$/;
+const DECISION = /^\s*(?:-\s+)?(?:결정|Decision)[:：]\s*(.*)$/i;
 
-/** "결정: …" lines in the free section, in order and as written. No AI. */
+/** "Decision: …" (결정: …) lines in the free section, in order and as written. No AI. */
 export function decisionLines(free: string): string[] {
   return free
     .split(/\r?\n/)

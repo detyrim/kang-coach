@@ -1,3 +1,4 @@
+import { say, type Lang } from "../lang";
 import type { EvidenceTier, MetricSource } from "./types";
 
 // Every value shown on screen or given to the coach carries its tier.
@@ -8,8 +9,9 @@ export function tierOf(source: MetricSource): EvidenceTier {
   return source === "garmin_sensor" ? 3 : 2;
 }
 
-export function tierLabel(tier: EvidenceTier): string {
-  return tier === 3 ? "tier 3 · 센서" : "tier 2 · 인간확정";
+export function tierLabel(tier: EvidenceTier, lang: Lang = "ko"): string {
+  const t = say(lang);
+  return tier === 3 ? t("tier 3 · sensor", "tier 3 · 센서") : t("tier 2 · confirmed", "tier 2 · 인간확정");
 }
 
 export interface MetricResult<T> {

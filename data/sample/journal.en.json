@@ -1,0 +1,15 @@
+{
+ "_notice": "FICTIONAL SAMPLE. journal.json in English. aiReply is written in advance to show the rules, with mistakes put in on purpose.",
+ "sections": {
+  "exercise": "Planned 20 minutes of tempo, cut it to 12. My legs were heavy.",
+  "diet": "Bibimbap for lunch, chicken salad for dinner.",
+  "gratitude": "Thankful to the friend who lent me an umbrella in the rain.",
+  "free": "I finally see why people say rest days are training too. I used to think resting meant falling behind.\n- Decision: rest tomorrow"
+ },
+ "aiReply": {
+  "training": ["Planned 20 minutes of tempo, cut it to 12", "I had built up a lot of fatigue"],
+  "meals": ["Bibimbap for lunch", "chicken salad for dinner"],
+  "mood": [],
+  "changed_thoughts": ["I finally see why people say rest days are training too", "I have decided to rest regularly from now on"]
+ }
+}

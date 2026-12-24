@@ -1,5 +1,6 @@
 import type { DashboardSnapshot } from "@/lib/domain/dashboard";
-import { buildCoachContext, COACH_RULES, demoReply, type CoachReply, type Evidence } from "@/lib/domain/coach";
+import { say, type Lang } from "@/lib/lang";
+import { buildCoachContext, COACH_RULES, COACH_RULES_EN, demoReply, type CoachReply, type Evidence } from "@/lib/domain/coach";
 import { fmt } from "@/lib/domain/metrics";
 
 // Server only. Calls the xAI Responses API when a key is set.
@@ -15,30 +16,33 @@ export interface GrokOptions {
   apiKey?: string;
   model?: string;
   timeoutMs?: number;
+  /** language of the rules, the block and the answer */
+  lang?: Lang;
   fetchImpl?: typeof fetch;
 }
 
-/** Evidence lines for an LLM answer: the values the [오늘 상태] block gave the model. */
-export function contextEvidence(snap: DashboardSnapshot): Evidence[] {
+/** Evidence lines for an LLM answer: the values the [Today] block gave the model. */
+export function contextEvidence(snap: DashboardSnapshot, lang: Lang = "ko"): Evidence[] {
+  const t = say(lang);
   const ev: Evidence[] = [];
   const s = snap.sensor;
   if (s) {
-    if (s.sleepDurationH !== null) ev.push({ tier: 3, label: `수면 ${fmt(s.sleepDurationH, "h")}` });
+    if (s.sleepDurationH !== null) ev.push({ tier: 3, label: `${t("Sleep", "수면")} ${fmt(s.sleepDurationH, "h")}` });
     if (s.hrvOvernight !== null) ev.push({ tier: 3, label: `HRV ${s.hrvOvernight}ms` });
-    if (s.restingHr !== null) ev.push({ tier: 3, label: `안정시 심박 ${s.restingHr}bpm` });
+    if (s.restingHr !== null) ev.push({ tier: 3, label: `${t("Resting HR", "안정시 심박")} ${s.restingHr}bpm` });
   }
   const tsb = snap.training.enduranceWeek.at(-1)?.tsb;
   if (tsb !== null && tsb !== undefined) ev.push({ tier: 3, label: `TSB ${tsb}` });
-  for (const j of snap.journal) ev.push({ tier: 2, label: `일기 ${j.kind}: ${j.value}${j.unit ?? ""}` });
+  for (const j of snap.journal) ev.push({ tier: 2, label: `${t("", "일기 ")}${j.kind}: ${j.value}${j.unit ?? ""}` });
   return ev;
 }
 
 /** The request body sent to xAI. Exported for tests. */
-export function grokRequestBody(question: string, snap: DashboardSnapshot, model: string) {
+export function grokRequestBody(question: string, snap: DashboardSnapshot, model: string, lang: Lang = "ko") {
   return {
     model,
-    instructions: COACH_RULES,
-    input: [{ role: "user", content: `${buildCoachContext(snap)}\n\n[질문]\n${question}` }],
+    instructions: lang === "ko" ? COACH_RULES : COACH_RULES_EN,
+    input: [{ role: "user", content: `${buildCoachContext(snap, lang)}\n\n[${say(lang)("Question", "질문")}]\n${question}` }],
     max_output_tokens: 2000,
     store: false,
   };
@@ -67,13 +71,13 @@ export async function grokReply(question: string, snap: DashboardSnapshot, opts:
   const res = await doFetch(XAI_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${opts.apiKey}` },
-    body: JSON.stringify(grokRequestBody(question, snap, model)),
+    body: JSON.stringify(grokRequestBody(question, snap, model, opts.lang)),
     signal: AbortSignal.timeout(opts.timeoutMs ?? XAI_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`xAI HTTP ${res.status}`);
   const text = outputText(await res.json());
   if (!text) throw new Error("xAI returned no text");
-  return { text, evidence: contextEvidence(snap), source: "grok", model };
+  return { text, evidence: contextEvidence(snap, opts.lang), source: "grok", model };
 }
 
 /** Grok when a key is set; otherwise, or on any failure, the demo answer. */
@@ -86,7 +90,7 @@ export async function coachAnswer(question: string, snap: DashboardSnapshot, opt
       console.warn(`[coach] xAI call failed, using demo reply: ${e instanceof Error ? e.name + " " + e.message : "unknown"}`);
     }
   }
-  return { ...demoReply(question, snap), source: "demo" };
+  return { ...demoReply(question, snap, opts.lang), source: "demo" };
 }
 
 /** Options from the server environment. */
