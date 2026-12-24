@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import DayMap from "@/components/DayMap";
 import { SAMPLE_DAY, SAMPLE_JOURNAL_DRAFT, SAMPLE_NOW } from "@/lib/data/sampleDay";
@@ -154,6 +155,7 @@ export default function DayDemo() {
             </button>
           </>
         )}
+        <Link href="/record/journal" className="go">잠근 일기에서 AI가 할 수 있는 일 보기</Link>
       </section>
 
       <section>

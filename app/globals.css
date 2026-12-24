@@ -164,3 +164,22 @@ textarea { display: block; resize: vertical; }
 .daymap .controls input { flex: 1; min-width: 0; accent-color: #f0d98a; }
 .daymap .credit { margin: 0; padding: 4px 14px 12px; font-size: 11px; color: var(--kang-khaki); }
 .daymap .credit a { text-decoration: underline; }
+
+/* Journal: from a locked text to records */
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.field span { display: flex; justify-content: space-between; align-items: baseline; }
+.field small, .origin small { color: var(--ink-2); font-size: 12px; font-weight: 400; }
+.field textarea { font-weight: 400; }
+.origin { padding: 10px 0; border-top: 1px solid var(--kang-line); }
+.origin:first-child { border-top: 0; padding-top: 0; }
+.origin .muted { margin: 2px 0 0; }
+mark { background: #e3e6bf; color: inherit; border-radius: 4px; padding: 1px 2px; }
+.quote { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin-top: 6px; padding: 10px 12px; text-align: left; font-size: 14px; line-height: 1.5; background: transparent; border: 1px solid var(--ai-bd); border-radius: 10px; }
+.quote small { flex-shrink: 0; }
+.quote[aria-pressed="true"] { background: var(--kang-field); border-color: var(--kang-olive); }
+.quote[aria-pressed="true"] small { color: var(--kang-olive); font-weight: 600; }
+.dropped { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); text-decoration: line-through; }
+.values { text-align: right; }
+details summary { cursor: pointer; }
+details pre { margin-top: 8px; }
+.go { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; text-decoration: underline; }
