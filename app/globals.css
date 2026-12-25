@@ -186,3 +186,42 @@ mark { background: #e3e6bf; color: inherit; border-radius: 4px; padding: 1px 2px
 details summary { cursor: pointer; }
 details pre { margin-top: 8px; }
 .go { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; text-decoration: underline; }
+
+/* Touch: controls give way when pressed and spring back when let go */
+:root {
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --press: 0.95;
+}
+button, summary, nav.tabs a, .lang, .go, a.sub { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+button, .lang, .go, a.sub, nav.tabs a { transition: scale 0.45s var(--spring), background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.2s, opacity 0.2s; }
+button:not(:disabled):active, .lang:active, .go:active, a.sub:active, nav.tabs a:active { scale: var(--press); transition-duration: 0.05s; transition-timing-function: ease-out; }
+button:not(:disabled):active { filter: brightness(0.94); }
+.btn.wide, .quote { --press: 0.98; } /* the same few pixels on a wide button */
+:is(button, a, summary, input, textarea):focus-visible { outline: 3px solid var(--kang-sage); outline-offset: 2px; }
+
+.btn, .composer button, .daymap .controls button { min-height: 44px; border-radius: 999px; padding-inline: 20px; }
+.daymap .controls button { min-width: 84px; }
+.pick { min-height: 40px; border-radius: 20px; padding: 8px 14px; }
+.quote { border-radius: 14px; }
+.more, .picked button { min-height: 40px; padding-inline: 8px; }
+.lang, .go, a.sub { display: inline-block; }
+.lang, a.sub { padding-block: 10px; }
+.go { align-self: flex-start; }
+
+nav.tabs { --side: max(12px, calc((100% - 420px) / 2)); position: relative; padding: 6px var(--side) calc(6px + env(safe-area-inset-bottom)); }
+nav.tabs a { position: relative; padding: 13px 0; }
+nav.tabs::before { content: ""; position: absolute; top: 6px; bottom: calc(6px + env(safe-area-inset-bottom)); left: var(--side); width: calc((100% - 2 * var(--side)) / 3); border-radius: 999px; background: var(--kang-field); opacity: 0; transition: translate 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
+nav.tabs:has(a.active)::before { opacity: 1; }
+nav.tabs:has(a:nth-child(2).active)::before { translate: 100%; }
+nav.tabs:has(a:nth-child(3).active)::before { translate: 200%; }
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover, .composer button:not(:disabled):hover { background: #434a2f; }
+  .daymap .controls button:hover { background: #f6e4a6; }
+  .pick:hover, .quote:hover { background: var(--kang-field); }
+  .lang:hover, .go:hover, a.sub:hover, .more:hover, .picked button:hover, nav.tabs a:not(.active):hover { color: var(--kang-deep); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .lang, .go, a.sub, nav.tabs a, nav.tabs::before { transition: none; }
+  :root, .btn.wide, .quote { --press: 1; }
+}
