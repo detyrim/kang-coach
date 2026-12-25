@@ -13,6 +13,9 @@ const demo: NextConfig = {
   env: { NEXT_PUBLIC_DEMO: "1", NEXT_PUBLIC_DEMO_BASE: base },
 };
 
-const nextConfig: NextConfig = lang ? demo : {};
+const nextConfig: NextConfig = {
+  ...(lang ? demo : {}),
+  experimental: { viewTransition: true }, // for components/PageTransition.tsx
+};
 
 export default nextConfig;

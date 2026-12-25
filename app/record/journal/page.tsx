@@ -9,7 +9,7 @@ export default async function JournalPage() {
   return (
     <main>
       <div>
-        <Link href="/record" className="sub">← Record</Link>
+        <Link href="/record" transitionTypes={["pop"]} className="sub">← Record</Link>
         <h1>{t("How a journal becomes a record", "일기가 기록이 되는 과정")}</h1>
         <p className="muted">
           {t(

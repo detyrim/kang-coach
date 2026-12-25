@@ -20,6 +20,8 @@
   --miss-bd: #cfc8b4;
   --r-card: 14px;
   --r-ctl: 12px;
+  --tabs-gap: max(22px, calc(env(safe-area-inset-bottom) - 8px)); /* below the floating tabs */
+  --tabs-top: calc(var(--tabs-gap) + 64px); /* pages keep clear of this much at the bottom */
   --font-body: var(--font-space-grotesk), -apple-system, "Apple SD Gothic Neo", sans-serif;
   --font-num: var(--font-space-mono), ui-monospace, monospace;
 }
@@ -27,6 +29,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--kang-cream);
@@ -36,14 +39,15 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 
-.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
+.top { view-transition-name: top; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
 .wordmark { font-family: var(--font-num); font-weight: 700; letter-spacing: 0.12em; font-size: 18px; }
 .wordmark i { display: inline-block; width: 7px; height: 7px; margin-left: 3px; background: var(--kang-olive); }
 .top-right { display: flex; align-items: center; gap: 10px; }
 .lang { background: none; border: 0; padding: 6px 2px; font-size: 13px; color: var(--ink-2); text-decoration: underline; }
 .sample-pill { background: var(--kang-deep); color: var(--kang-cream); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
-.scroll { flex: 1; overflow-y: auto; }
-main { max-width: 560px; margin: 0 auto; padding: 8px 16px 32px; display: flex; flex-direction: column; gap: 16px; }
+.pages { position: relative; flex: 1; min-height: 0; }
+.page { position: absolute; inset: 0; overflow-y: auto; }
+main { max-width: 560px; margin: 0 auto; padding: 8px 16px calc(var(--tabs-top) + 16px); display: flex; flex-direction: column; gap: 16px; }
 h1 { font-size: 26px; margin: 8px 0 0; }
 .sub { color: var(--ink-2); font-family: var(--font-num); font-size: 14px; }
 
@@ -90,16 +94,23 @@ hr { border: 0; border-top: 1px solid var(--kang-line); margin: 16px 0; }
 .badge { display: table; margin-bottom: 6px; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .badge-demo { background: var(--kang-field); color: var(--ink-2); }
 .badge-llm { background: var(--kang-olive); color: var(--kang-cream); }
-.evidence { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--kang-line); font-size: 12px; color: var(--ink-2); }
+.evidence { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--kang-line); font-size: 12px; color: var(--ink-2); }
 .evidence li { list-style: none; margin: 2px 0; }
-.composer { display: flex; gap: 8px; position: sticky; bottom: 0; padding: 10px 0; background: var(--kang-cream); }
+.composer { display: flex; gap: 8px; position: sticky; bottom: var(--tabs-top); padding: 10px 0; background: var(--kang-cream); }
 .composer input { flex: 1; min-width: 0; background: var(--kang-field); border: 1px solid var(--kang-line); border-radius: var(--r-ctl); padding: 12px; font: inherit; color: inherit; }
 .composer button { background: var(--kang-deep); color: var(--kang-cream); border: 0; border-radius: var(--r-ctl); padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer; }
 .composer button:disabled { opacity: 0.5; cursor: default; }
 
-nav.tabs { display: flex; border-top: 1px solid var(--kang-line); background: rgba(250, 246, 236, 0.95); padding-bottom: env(safe-area-inset-bottom); }
-nav.tabs a { flex: 1; text-align: center; padding: 14px 0; font-size: 13px; font-weight: 600; color: var(--ink-3); }
-nav.tabs a.active { color: var(--kang-olive); }
+/* Tabs: a bar of glass that floats over the page */
+nav.tabs { position: absolute; z-index: 10; bottom: var(--tabs-gap); left: 50%; translate: -50%; display: flex; width: min(100% - 32px, 400px); height: 64px; padding: 4px; border: 1px solid var(--kang-line); border-radius: 999px; background: rgba(250, 246, 236, 0.8); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 6px 24px rgba(46, 51, 32, 0.16); view-transition-name: tabs; }
+nav.tabs a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--ink-2); }
+nav.tabs svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+nav.tabs::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--kang-field); opacity: 0; transition: translate 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
+/* The chosen tab is the one just tapped ([data-pending]), or else the current page */
+nav.tabs:has([aria-current], [data-pending])::before { opacity: 1; }
+nav.tabs a:has([data-pending]), nav.tabs:not(:has([data-pending])) a[aria-current] { color: var(--kang-olive); }
+nav.tabs:not(:has([data-pending])):has(a:nth-child(2)[aria-current])::before, nav.tabs:has(a:nth-child(2) [data-pending])::before { translate: 100%; }
+nav.tabs:not(:has([data-pending])):has(a:nth-child(3)[aria-current])::before, nav.tabs:has(a:nth-child(3) [data-pending])::before { translate: 200%; }
 
 /* Record: one day as a timeline */
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -210,20 +221,39 @@ button:not(:disabled):active::after { content: ""; position: absolute; inset: -8
 .lang, a.sub { padding-block: 10px; }
 .go { align-self: flex-start; }
 
-nav.tabs { --side: max(12px, calc((100% - 420px) / 2)); position: relative; padding: 6px var(--side) calc(6px + env(safe-area-inset-bottom)); }
-nav.tabs a { position: relative; padding: 13px 0; }
-nav.tabs::before { content: ""; position: absolute; top: 6px; bottom: calc(6px + env(safe-area-inset-bottom)); left: var(--side); width: calc((100% - 2 * var(--side)) / 3); border-radius: 999px; background: var(--kang-field); opacity: 0; transition: translate 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
-nav.tabs:has(a.active)::before { opacity: 1; }
-nav.tabs:has(a:nth-child(2).active)::before { translate: 100%; }
-nav.tabs:has(a:nth-child(3).active)::before { translate: 200%; }
-
 @media (hover: hover) {
   .btn:not(:disabled):hover, .composer button:not(:disabled):hover { background: #434a2f; }
   .daymap .controls button:hover { background: #f6e4a6; }
   .pick:hover, .quote:hover { background: var(--kang-field); }
-  .lang:hover, .go:hover, a.sub:hover, .more:hover, .picked button:hover, nav.tabs a:not(.active):hover { color: var(--kang-deep); }
+  .lang:hover, .go:hover, a.sub:hover, .more:hover, .picked button:hover, nav.tabs a:not([aria-current]):hover { color: var(--kang-deep); }
 }
 @media (prefers-reduced-motion: reduce) {
   button, .lang, .go, a.sub, nav.tabs a, nav.tabs::before { transition: none; }
   :root, .btn.wide, .quote { --press: 1; }
+}
+
+/* Moving between pages (components/PageTransition.tsx). While a page moves, taps
+   reach the tabs but not the page, so you can't press something you can't see yet. */
+::view-transition { pointer-events: none; }
+:root:active-view-transition .page { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(top), ::view-transition-new(top), ::view-transition-group(tabs), ::view-transition-new(tabs) { animation: none; }
+::view-transition-old(top), ::view-transition-old(tabs) { display: none; }
+::view-transition-group(top), ::view-transition-group(tabs) { z-index: 10; }
+::view-transition-old(.tab-out) { animation: 0.12s ease-out both page-fade reverse; }
+::view-transition-new(.tab-in) { animation: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s both page-settle; }
+::view-transition-new(.push-in), ::view-transition-old(.pop-out) { background: var(--kang-cream); box-shadow: 0 0 24px rgba(46, 51, 32, 0.18); }
+::view-transition-new(.push-in) { animation: 0.42s cubic-bezier(0.32, 0.72, 0, 1) both page-over; }
+::view-transition-old(.push-out) { animation: 0.42s cubic-bezier(0.32, 0.72, 0, 1) both page-shade; }
+::view-transition-group(.pop-out) { z-index: 1; }
+::view-transition-old(.pop-out) { animation: 0.38s cubic-bezier(0.32, 0.72, 0, 1) both page-leave; }
+::view-transition-new(.pop-in) { animation: 0.38s cubic-bezier(0.32, 0.72, 0, 1) both page-under; }
+@keyframes page-fade { from { opacity: 0; } }
+@keyframes page-settle { from { opacity: 0; scale: 0.98; } }
+@keyframes page-over { from { translate: 100%; } }
+@keyframes page-leave { to { translate: 100%; } }
+@keyframes page-shade { to { translate: -30%; filter: brightness(0.85); } }
+@keyframes page-under { from { translate: -30%; filter: brightness(0.85); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
 }

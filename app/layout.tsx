@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Space_Mono } from "next/font/google";
 import LangSwitch from "@/components/LangSwitch";
+import PageTransition from "@/components/PageTransition";
 import TabBar from "@/components/TabBar";
 import { currentLang } from "@/lib/server/lang";
 import "./globals.css";
@@ -31,8 +32,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <span className="sample-pill">{lang === "ko" ? "예시 데이터" : "Sample data"}</span>
           </span>
         </header>
-        <div className="scroll">{children}</div>
-        <TabBar />
+        <div className="pages"><PageTransition>{children}</PageTransition></div>
+        <TabBar label={lang === "ko" ? "메뉴" : "Main"} />
       </body>
     </html>
   );

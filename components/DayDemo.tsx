@@ -167,7 +167,7 @@ export default function DayDemo({ lang }: { lang: Lang }) {
             </button>
           </>
         )}
-        <Link href="/record/journal" className="go">
+        <Link href="/record/journal" transitionTypes={["push"]} className="go">
           {t("See what an AI may do with a locked journal", "잠근 일기에서 AI가 할 수 있는 일 보기")}
         </Link>
       </section>
