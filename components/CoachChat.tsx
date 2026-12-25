@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { askCoach } from "@/lib/ask";
 import { replyBadge, type CoachReply } from "@/lib/domain/coach";
 import { say, type Lang } from "@/lib/lang";
 
@@ -21,13 +22,7 @@ export default function CoachChat({ lang }: { lang: Lang }) {
     setMsgs((m) => [...m, { role: "user", text }]);
     setInput("");
     try {
-      const res = await fetch("/api/coach", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, lang }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const reply = (await res.json()) as CoachReply;
+      const reply = await askCoach(text, lang);
       setMsgs((m) => [...m, { role: "ai", ...reply }]);
     } catch {
       setMsgs((m) => [...m, { role: "ai", text: t("No answer came back.", "응답을 받지 못했어요."), evidence: [] }]);

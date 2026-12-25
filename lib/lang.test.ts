@@ -7,7 +7,7 @@ import { buildCoachContext, COACH_RULES_EN, demoReply, replyBadge } from "@/lib/
 import { coachDayBlock, duration, suggestReasons } from "@/lib/domain/daylog";
 import { positionAt } from "@/lib/domain/daymap";
 import { aiInput, checkReply, decisionLines } from "@/lib/domain/journal";
-import { parseLang } from "@/lib/lang";
+import { demoHref, parseLang } from "@/lib/lang";
 import { grokRequestBody } from "@/lib/server/grok";
 import { sampleSnapshot } from "@/lib/snapshot";
 import { POST } from "@/app/api/coach/route";
@@ -20,6 +20,11 @@ const Q_KO = "어제 인터벌 했더니 오늘 다리가 좀 무거워. 계획�
 
 it("opens in English unless Korean was chosen", () => {
   expect([undefined, "", "fr", "en", "ko"].map(parseLang)).toEqual(["en", "en", "en", "en", "ko"]);
+});
+
+it("links to the same page in the other language", () => {
+  expect(demoHref("/kang-coach", "ko", "/record/journal/")).toBe("/kang-coach/ko/record/journal/");
+  expect(demoHref("/kang-coach", "en", "/coach/")).toBe("/kang-coach/coach/");
 });
 
 describe("English has no Korean left in it", () => {
