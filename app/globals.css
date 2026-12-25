@@ -199,7 +199,7 @@ button:not(:disabled):active { filter: brightness(0.94); }
 button { position: relative; }
 button:not(:disabled):active::after { content: ""; position: absolute; inset: -8px; } /* keeps a click near the edge */
 .btn.wide, .quote { --press: 0.98; } /* the same few pixels on a wide button */
-:is(button, a, summary, input, textarea):focus-visible { outline: 3px solid var(--kang-sage); outline-offset: 2px; }
+:is(button, a, summary, input, textarea):focus-visible { outline: 3px solid var(--kang-olive); outline-offset: 2px; }
 
 .btn, .composer button, .daymap .controls button { min-height: 44px; border-radius: 999px; padding-inline: 20px; }
 .daymap .controls button { min-width: 84px; }
