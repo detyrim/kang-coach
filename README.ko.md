@@ -19,6 +19,12 @@
 
 ## 바로 해 보기
 
+**[브라우저에서 데모 열기](https://detyrim.github.io/kang-coach/ko/)** — 설치할 것이 없다. Record 화면부터 눌러 보면 된다.
+
+웹 데모에는 서버도 AI 모델도 없다. 코치는 브라우저 안에서 정해진 규칙으로 답하고, 입력한 글은 어디로도 보내지 않는다.
+
+내 컴퓨터에서 돌리려면 이렇게 한다.
+
 ```bash
 git clone https://github.com/detyrim/kang-coach.git
 cd kang-coach
@@ -133,7 +139,7 @@ flowchart LR
 | `lib/domain/metrics.ts` · `tier.ts` | 기간 요약(결측일은 빼고 따로 셈), 출처 등급 |
 | `lib/domain/daymap.ts` | 하루 지도와 재생 |
 | `lib/server/grok.ts` | xAI 호출(키가 있을 때만) |
-| `scripts/` | `npm run sample`은 `days.json`만 만든다. 지도(`map.json`)는 OpenStreetMap에서 받은 파일을 `make-map.mjs`에 넣어 만든다 |
+| `scripts/` | `npm run sample`은 `days.json`만 만든다. `npm run build:demo`는 웹 데모를 `out/`에 만든다. 지도(`map.json`)는 OpenStreetMap에서 받은 파일을 `make-map.mjs`에 넣어 만든다 |
 
 ## Grok으로 돌리기 (선택)
 

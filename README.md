@@ -12,7 +12,11 @@ I started it at the end of June 2026, and I still use it and change it. My versi
 
 ## Try it
 
-You need Node.js 20.19 or later in the 20.x series, or 22.12 or later. You don't need an account or an API key.
+**[Open the demo in your browser](https://detyrim.github.io/kang-coach/)**. There's nothing to install. Start with the **Record** tab. The link at the top right switches to Korean.
+
+The web demo has no server and no AI model behind it. The coach answers with fixed rules inside your browser, and what you type isn't sent anywhere.
+
+To run it on your own computer, you need Node.js 20.19 or later in the 20.x series, or 22.12 or later. You don't need an account or an API key.
 
 ```bash
 git clone https://github.com/detyrim/kang-coach.git
@@ -73,7 +77,7 @@ I first decided what evidence the coach could use. Then I decided what questions
 | `lib/domain/metrics.ts`, `lib/domain/tier.ts` | Averages that skip missing days, source tiers |
 | `lib/domain/daymap.ts` | The map and its replay |
 | `lib/server/grok.ts` | The call to xAI, only when a key is set |
-| `scripts/` | `npm run sample` makes `days.json`. `make-map.mjs` makes `map.json` from an OpenStreetMap download |
+| `scripts/` | `npm run sample` makes `days.json`. `npm run build:demo` builds the web demo into `out/`. `make-map.mjs` makes `map.json` from an OpenStreetMap download |
 
 ## Use a real model (optional)
 
