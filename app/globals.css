@@ -196,6 +196,8 @@ button, summary, nav.tabs a, .lang, .go, a.sub { touch-action: manipulation; -we
 button, .lang, .go, a.sub, nav.tabs a { transition: scale 0.45s var(--spring), background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.2s, opacity 0.2s; }
 button:not(:disabled):active, .lang:active, .go:active, a.sub:active, nav.tabs a:active { scale: var(--press); transition-duration: 0.05s; transition-timing-function: ease-out; }
 button:not(:disabled):active { filter: brightness(0.94); }
+button { position: relative; }
+button:not(:disabled):active::after { content: ""; position: absolute; inset: -8px; } /* keeps a click near the edge */
 .btn.wide, .quote { --press: 0.98; } /* the same few pixels on a wide button */
 :is(button, a, summary, input, textarea):focus-visible { outline: 3px solid var(--kang-sage); outline-offset: 2px; }
 
